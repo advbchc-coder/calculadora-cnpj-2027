@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Calculadora CNPJ 2027</title>
-<meta name="description" content="Simule, mês a mês, quanto você pagaria de tributos em 2027 como nanoempreendedor, PF com CNPJ técnico, MEI ou Simples Nacional. Material educacional — Bruno Cavalcante Advocacia.">
+<meta name="description" content="Simule, mês a mês, quanto você pagaria de tributos em 2027 como nanoempreendedor, PF com CNPJ técnico, MEI ou Simples Nacional, escolhendo a sua profissão. Material educacional — Bruno Cavalcante Advocacia.">
 <meta property="og:title" content="Calculadora CNPJ 2027 — Bruno Cavalcante Advocacia">
-<meta property="og:description" content="Compare nanoempreendedor, CNPJ técnico, MEI e Simples Nacional com a sua receita mês a mês e veja o resumo anual.">
+<meta property="og:description" content="Escolha sua profissão, informe a receita mês a mês e compare nanoempreendedor, CNPJ técnico, MEI e Simples Nacional.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#172B43">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23172B43'/%3E%3Ctext x='32' y='42' font-size='26' text-anchor='middle' fill='%23B89552' font-family='Georgia' font-weight='700'%3EBC%3C/text%3E%3C/svg%3E">
@@ -57,6 +57,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outl
 .check input{width:22px;min-height:22px;height:22px;margin-top:2px;accent-color:var(--navy)}
 .check label{margin:0;font-weight:500}
 [hidden]{display:none!important}
+.dica{margin:8px 0 0;font-size:13px;color:var(--mute);border-left:3px solid var(--gold);padding:2px 0 2px 10px}
 button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer}
 button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 </style>
@@ -64,8 +65,9 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 <div class="grid">
 <section class="panel" aria-label="Seu perfil">
   <h3 style="font-size:20px;margin-bottom:14px">Seu perfil</h3>
-  <label for="atv" class="first">Atividade principal</label>
+  <label for="atv" class="first">Sua profissão ou atividade</label>
   <select id="atv"></select>
+  <p id="dica" class="dica" hidden></p>
 
   <div id="pfBox">
     <label for="inssm">INSS como autônomo (PF)<small>Quem presta serviço só para empresas tem 11% retido; para pessoas físicas, 20%</small></label>
@@ -224,6 +226,7 @@ footer{background:var(--navy);color:#AEB8C2;font-size:13px;padding:22px 0}
       <li><b>PF com CNPJ técnico:</b> CBS/IBS do mês com o redutor da atividade, menos o crédito das compras; crédito que sobra passa para o mês seguinte. A parte repassada ao preço é descontada do peso final.</li>
       <li><b>Livro-caixa:</b> compras, despesas, INSS e ISS reduzem a base do IRPF mensal (tabela 2026 com o redutor da Lei 15.270/2025).</li>
       <li><b>MEI:</b> DAS fixo nos 12 meses. <b>Simples:</b> alíquota efetiva do anexo pela receita do ano, mais INSS, CPP (Anexo IV) e IRPF do pró-labore, e retenção de 10% sobre lucros distribuídos acima de R$ 50 mil no mês.</li>
+      <li><b>Por profissão:</b> cada profissão traz o redutor de CBS/IBS (30% regulamentadas, 50% construção civil, 60% saúde, 70% locação), o anexo do Simples e se pode ser MEI. Motorista e entregador têm regras próprias de IR, INSS e limite do nano.</li>
       <li><b>Aluguel:</b> PF só recolhe CBS/IBS com receita anual acima de R$ 240 mil <i>e</i> mais de 3 imóveis; redutor social de R$ 600 por imóvel/mês.</li>
     </ul>
   </div>
@@ -254,16 +257,60 @@ const P=[
  ['sm','Salário mínimo (R$)',1743],['teto','Teto do INSS mensal (R$)',8475.55],['alug','Limite aluguel PF no ano (R$)',240000],
  ['rs','Redutor social aluguel (R$/imóvel/mês)',600],['divl','Lucro mensal isento de retenção (R$)',50000],['divr','Retenção sobre lucros (%)',10]
 ];
-const A={
- servicos:{n:'Serviços em geral (consultoria, TI, design, manutenção)',red:0,sn:'III',mei:1,das:5},
- comercio:{n:'Comércio (revenda de mercadorias)',red:0,sn:'I',mei:1,das:1},
- industria:{n:'Indústria / fabricação própria',red:0,sn:'II',mei:1,das:1},
- advocacia:{n:'Advocacia',red:.3,sn:'IV',mei:0},
- intelectual:{n:'Outras profissões regulamentadas (contador, engenheiro, arquiteto…)',red:.3,sn:'R',mei:0},
- saude:{n:'Saúde (médico, dentista, psicólogo, fisioterapeuta…)',red:.6,sn:'R',mei:0},
- educacao:{n:'Educação (aulas, cursos, reforço escolar)',red:.6,sn:'III',mei:1,das:5},
- aluguel:{n:'Aluguel de imóvel próprio',red:.7,sn:0,mei:0,alug:1}
-};
+// red = redução do CBS/IBS (LC 214/2025) · sn = anexo do Simples ('R' = III ou V pelo Fator R) · mei = ocupação permitida no MEI · das = ISS/ICMS fixo no DAS do MEI · tp = regra de transporte
+const S=(red,sn,mei,das,x)=>Object.assign({red,sn,mei,das},x||{});
+const TR_P={tp:'pass',dica:'Motorista: só 25% da receita conta para o limite do nanoempreendedor; IR sobre 60% da receita; INSS e SEST/SENAT sobre 20% da receita.'};
+const TR_C={tp:'carga',dica:'Entregador: só 25% da receita conta para o limite do nanoempreendedor; IR sobre 10% da receita (transporte de carga); INSS e SEST/SENAT sobre 20% da receita.'};
+const OBRA={dica:'Serviço de construção civil: redução de 50% no CBS/IBS; no Simples, Anexo IV (CPP de 20% sobre o pró-labore fora do DAS).'};
+const SAU={dica:'Serviço de saúde: redução de 60% no CBS/IBS. Profissão regulamentada: não pode ser MEI.'};
+const REG={dica:'Profissão intelectual regulamentada: redução de 30% no CBS/IBS e não pode ser MEI.'};
+const G=[
+ ['Transporte e entregas',[
+  ['motorista','Motorista de aplicativo ou taxista',S(0,'III',1,5,TR_P)],
+  ['entregador','Entregador / motoboy',S(0,'III',1,5,TR_C)]]],
+ ['Beleza e bem-estar',[
+  ['manicure','Manicure / pedicure',S(0,'III',1,5)],
+  ['cabeleireiro','Cabeleireiro(a) / barbeiro(a)',S(0,'III',1,5)],
+  ['esteticista','Esteticista',S(0,'III',1,5)],
+  ['maquiador','Maquiador(a) / designer de sobrancelhas',S(0,'III',1,5)]]],
+ ['Casa e obras',[
+  ['pedreiro','Pedreiro',S(.5,'IV',1,5,OBRA)],
+  ['pintor','Pintor de paredes',S(.5,'IV',1,5,OBRA)],
+  ['eletricista','Eletricista residencial',S(0,'III',1,5,{dica:'Reparo e manutenção. Se o serviço for parte de uma obra, a tributação pode seguir a regra de construção civil (redução de 50%).'})],
+  ['encanador','Encanador',S(0,'III',1,5,{dica:'Reparo e manutenção. Se o serviço for parte de uma obra, a tributação pode seguir a regra de construção civil (redução de 50%).'})],
+  ['diarista','Diarista / faxineira',S(0,'III',1,5)],
+  ['jardineiro','Jardineiro(a)',S(0,'III',1,5)],
+  ['cuidador','Cuidador(a) de idosos',S(0,'III',1,5)]]],
+ ['Saúde',[
+  ['medico','Médico(a)',S(.6,'R',0,0,SAU)],
+  ['dentista','Dentista',S(.6,'R',0,0,SAU)],
+  ['psicologo','Psicólogo(a)',S(.6,'R',0,0,SAU)],
+  ['fisioterapeuta','Fisioterapeuta',S(.6,'III',0,0,SAU)],
+  ['nutricionista','Nutricionista',S(.6,'R',0,0,SAU)],
+  ['enfermeiro','Enfermeiro(a)',S(.6,'R',0,0,SAU)]]],
+ ['Profissões regulamentadas',[
+  ['advogado','Advogado(a)',S(.3,'IV',0,0,{dica:'Redução de 30% no CBS/IBS. No Simples, Anexo IV: a CPP de 20% sobre o pró-labore é paga fora do DAS.'})],
+  ['contador','Contador(a)',S(.3,'III',0,0,REG)],
+  ['engenheiro','Engenheiro(a) / arquiteto(a)',S(.3,'R',0,0,REG)],
+  ['veterinario','Médico(a) veterinário(a)',S(.3,'III',0,0,REG)],
+  ['personal','Personal trainer (educação física)',S(.3,'III',0,0,REG)],
+  ['administrador','Administrador(a) / economista',S(.3,'R',0,0,REG)]]],
+ ['Educação, tecnologia e criação',[
+  ['professor','Professor(a) particular / instrutor(a) de idiomas',S(0,'III',1,5,{dica:'Aulas particulares e cursos livres: considerada sem redução; o redutor de 60% da educação vale para os cursos listados na LC 214/2025.'})],
+  ['programador','Programador(a) / desenvolvedor(a)',S(0,'R',0,0,{dica:'Não pode ser MEI. No Simples, Anexo III ou V conforme o Fator R.'})],
+  ['designer','Designer / social media',S(0,'R',0,0,{dica:'Em regra não pode ser MEI. No Simples, Anexo III ou V conforme o Fator R.'})],
+  ['fotografo','Fotógrafo(a)',S(0,'III',1,5)]]],
+ ['Comércio e produção',[
+  ['confeiteiro','Confeiteiro(a) / boleiro(a)',S(0,'II',1,1)],
+  ['costureira','Costureira / costureiro',S(0,'II',1,1)],
+  ['vendedor','Vendedor(a) / revendedor(a) de produtos',S(0,'I',1,1)]]],
+ ['Outros',[
+  ['servicos','Outro serviço não listado',S(0,'III',1,5,{dica:'Confira se a sua ocupação está na lista oficial do MEI.'})],
+  ['comercio','Outro comércio',S(0,'I',1,1)],
+  ['industria','Outra fabricação própria',S(0,'II',1,1)],
+  ['aluguel','Aluguel de imóvel próprio',S(.7,0,0,0,{alug:1,dica:'Locação: redução de 70% e redutor social de R$ 600 por imóvel/mês.'})]]]
+];
+const A=Object.fromEntries(G.flatMap(([,l])=>l.map(([k,n,o])=>[k,{n,...o}])));
 const T={
  I:[[4.0,0],[7.3,5940],[9.5,13860],[10.7,22500],[14.3,87300],[19,378000]],
  II:[[4.5,0],[7.8,5940],[10,13860],[11.2,22500],[14.7,85500],[30,720000]],
@@ -278,7 +325,7 @@ const pct=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
 const sum=a=>a.reduce((s,x)=>s+x,0);
 const Z=()=>Array(12).fill(0);
 
-$('atv').innerHTML=Object.entries(A).map(([k,a])=>`<option value="${k}">${a.n}</option>`).join('');
+$('atv').innerHTML=G.map(([g,l])=>`<optgroup label="${g}">${l.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</optgroup>`).join('');
 $('params').innerHTML=P.map(([k,l,v])=>`<div><label for="p_${k}">${l}</label><input id="p_${k}" type="number" step="any" value="${v}"></div>`).join('');
 const cell=(p,i,v,s)=>`<td><input id="${p}${i}" type="number" inputmode="decimal" min="0" step="${s}" value="${v}" aria-label="${MES[i]}"></td>`;
 $('mrows').innerHTML=MES.map((m,i)=>`<tr><td>${m}</td>${cell('r',i,6000,100)}${cell('c',i,500,50)}${cell('d',i,1000,50)}</tr>`).join('');
@@ -307,30 +354,33 @@ function calc(){
  const tR=sum(R),tC=sum(C),tD=sum(D);
  $('tR').textContent=brl(tR);$('tC').textContent=brl(tC);$('tD').textContent=brl(tD);
  $('frBox').hidden=a.sn!=='R';$('pfBox').hidden=!!a.alug;$('imvBox').hidden=!a.alug;
+ $('dica').hidden=!a.dica;$('dica').textContent=a.dica||'';
+ const tp=a.tp,irPct=tp==='pass'?.6:tp==='carga'?.1:1,inssBase=tp?.2:1;
  const ivaR=(p.cbs+p.ibs)/100,inssR=num('inssm')/100,issF=num('iss'),rep=Math.min(100,num('rep'))/100,imv=num('imv');
 
  // pessoa física: com ou sem CBS/IBS
  function pf(withIva){
-  const inss=Z(),iss=Z(),ir=Z(),cb=Z(),rp=Z();let saldo=0;
+  const inss=Z(),sest=Z(),iss=Z(),ir=Z(),cb=Z(),rp=Z();let saldo=0;
   for(let i=0;i<12;i++){
-   if(!a.alug){inss[i]=R[i]>0?Math.min(R[i],p.teto)*inssR:0;iss[i]=R[i]>0?issF:0}
+   if(!a.alug){const b=Math.min(R[i]*inssBase,p.teto);inss[i]=R[i]>0?b*inssR:0;sest[i]=tp&&R[i]>0?b*.025:0;iss[i]=R[i]>0?issF:0}
    if(withIva){
     const base=a.alug?Math.max(0,R[i]-p.rs*imv):R[i];
     const deb=base*ivaR*(1-a.red),cred=a.alug?0:C[i]*ivaR;
     let x=deb-cred-saldo;if(x<0){saldo=-x;x=0}else saldo=0;
     cb[i]=x;rp[i]=-Math.min(x,deb*rep);
    }
-   const ded=a.alug?D[i]:C[i]+D[i]+inss[i]+iss[i];
-   ir[i]=irM(R[i]-ded);
+   const ded=a.alug?D[i]:tp?inss[i]:C[i]+D[i]+inss[i]+iss[i];
+   ir[i]=irM(R[i]*irPct-ded);
   }
-  return [['CBS + IBS',cb],['(−) CBS/IBS repassado no preço',rp],['INSS',inss],['ISS fixo',iss],['IRPF carnê-leão',ir]].filter(x=>x[1].some(v=>v));
+  return [['CBS + IBS',cb],['(−) CBS/IBS repassado no preço',rp],['INSS',inss],['SEST/SENAT',sest],['ISS fixo',iss],['IRPF carnê-leão',ir]].filter(x=>x[1].some(v=>v));
  }
  const out=[];
  if(a.alug){
   out.push({n:'Pessoa física fora do IBS/CBS',ok:tR<=p.alug||imv<=3,why:`Só vale com receita até ${brl(p.alug)} no ano ou até 3 imóveis.`,parts:pf(false)});
   out.push({n:'Pessoa física contribuinte de IBS/CBS',ok:true,parts:pf(true),note:`Redutor de 70% e redutor social de ${brl(p.rs*imv)}/mês`});
  }else{
-  out.push({n:'Nanoempreendedor (sem CNPJ técnico)',ok:tR<p.nano,why:`Exige receita anual abaixo de ${brl(p.nano)}.`,parts:pf(false)});
+  const tNano=tp?tR*.25:tR;
+  out.push({n:'Nanoempreendedor (sem CNPJ técnico)',ok:tNano<p.nano,why:tp?`Exige receita anual abaixo de ${brl(p.nano*4)} (só 25% conta para o limite).`:`Exige receita anual abaixo de ${brl(p.nano)}.`,parts:pf(false),note:tp?`Para o limite conta 25% da receita: ${brl(tNano)}`:''});
   out.push({n:'Pessoa física com CNPJ técnico',ok:true,parts:pf(true),note:a.red?`Redutor de ${a.red*100}% da atividade aplicado`:''});
   const das=Z().map(()=>p.sm*.05+(a.das||0));
   out.push({n:'MEI',ok:a.mei&&tR<=p.mei,why:a.mei?`Teto de ${brl(p.mei)} no ano.`:'Atividade não permitida no MEI.',parts:[['DAS fixo',das]]});
