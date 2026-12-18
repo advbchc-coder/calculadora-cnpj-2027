@@ -3,24 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Calculadora tributária 2027</title>
-<meta name="description" content="Simule quanto você pagaria de tributos em 2027 como nanoempreendedor, PF com CNPJ técnico, MEI ou Simples Nacional. Material educacional — Bruno Cavalcante Advocacia.">
-<meta property="og:title" content="Calculadora tributária 2027 — Bruno Cavalcante Advocacia">
-<meta property="og:description" content="Compare nanoempreendedor, CNPJ técnico, MEI e Simples Nacional com a sua receita e atividade.">
+<title>Calculadora CNPJ 2027</title>
+<meta name="description" content="Simule, mês a mês, quanto você pagaria de tributos em 2027 como nanoempreendedor, PF com CNPJ técnico, MEI ou Simples Nacional. Material educacional — Bruno Cavalcante Advocacia.">
+<meta property="og:title" content="Calculadora CNPJ 2027 — Bruno Cavalcante Advocacia">
+<meta property="og:description" content="Compare nanoempreendedor, CNPJ técnico, MEI e Simples Nacional com a sua receita mês a mês e veja o resumo anual.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#172B43">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23172B43'/%3E%3Ctext x='32' y='42' font-size='26' text-anchor='middle' fill='%23B89552' font-family='Georgia' font-weight='700'%3EBC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F2F4F6,#0f1a28);--card:light-dark(#fff,#172B43);--ink:light-dark(#111820,#eef1f4);--mute:light-dark(#526579,#AEB8C2);--line:light-dark(#dde2e8,#2a3f5a);--navy:#172B43;--gold:#B89552;--ok:light-dark(#1d6b4f,#7fd3ae)}
+:root{color-scheme:light dark;--bg:light-dark(#F2F4F6,#0f1a28);--card:light-dark(#fff,#172B43);--ink:light-dark(#111820,#eef1f4);--mute:light-dark(#526579,#AEB8C2);--line:light-dark(#dde2e8,#2a3f5a);--navy:#172B43;--gold:#B89552;--lucro:light-dark(#172B43,#AEB8C2);--desp:light-dark(#AEB8C2,#526579)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Libre Baskerville",Georgia,serif;line-height:1.1;margin:0}
+h1,h2,h3{font-family:"Libre Baskerville",Georgia,serif;line-height:1.15;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
@@ -28,60 +31,101 @@ h1,h2{font-family:"Libre Baskerville",Georgia,serif;line-height:1.1;margin:0}
 header{background:var(--navy);color:#fff;padding:28px 0 96px}
 header .top{display:flex;align-items:center;gap:12px;font-size:14px;color:#AEB8C2}
 header .seal{width:36px;height:36px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:700 13px "Libre Baskerville",serif}
-header h1{font-size:clamp(30px,5vw,48px);margin-top:22px;max-width:760px}
-header p{color:#cfd6de;max-width:680px;margin:12px 0 0;font-size:17px}
+header h1{font-size:clamp(30px,5vw,48px);margin-top:22px;max-width:780px}
+header p{color:#cfd6de;max-width:700px;margin:12px 0 0;font-size:17px}
 </style>
 <header>
   <div class="wrap">
     <div class="top"><span class="seal">BC</span>Bruno Cavalcante Advocacia · Reforma tributária</div>
     <h1>Onde você paga menos imposto em 2027?</h1>
-    <p>Compare nanoempreendedor, pessoa física com CNPJ técnico, MEI e Simples Nacional com a sua receita e a sua atividade.</p>
+    <p>Preencha sua receita e seus gastos mês a mês e compare nanoempreendedor, pessoa física com CNPJ técnico, MEI e Simples Nacional.</p>
   </div>
 </header>
 
 <style>
 main{margin-top:-68px}
-.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:start}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
 label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
-label:first-of-type{margin-top:0}
+.first{margin-top:0}
 label small{display:block;font-weight:400;color:var(--mute);font-size:13px}
-input,select{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px}
+input,select{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
 input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
-.money{position:relative}.money span{position:absolute;left:12px;top:12px;color:var(--mute)}.money input{padding-left:38px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.two label{margin-top:16px}
 .check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px}
 .check input{width:22px;min-height:22px;height:22px;margin-top:2px;accent-color:var(--navy)}
-#frBox[hidden]{display:none}
+.check label{margin:0;font-weight:500}
+[hidden]{display:none!important}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 </style>
 <main class="wrap">
 <div class="grid">
-<section class="panel" aria-label="Seus dados">
-  <label for="rec">Receita bruta anual prevista<small>Tudo o que você vai faturar em 2027</small></label>
-  <div class="money"><span>R$</span><input id="rec" type="number" inputmode="decimal" min="0" step="1000" value="72000"></div>
-
-  <label for="atv">Atividade principal</label>
+<section class="panel" aria-label="Seu perfil">
+  <h3 style="font-size:20px;margin-bottom:14px">Seu perfil</h3>
+  <label for="atv" class="first">Atividade principal</label>
   <select id="atv"></select>
 
-  <label for="comp">Compras com nota fiscal (por ano)<small>Insumos, mercadorias e serviços de empresas — geram crédito de CBS/IBS no regime regular</small></label>
-  <div class="money"><span>R$</span><input id="comp" type="number" inputmode="decimal" min="0" step="500" value="6000"></div>
+  <div id="pfBox">
+    <label for="inssm">INSS como autônomo (PF)<small>Quem presta serviço só para empresas tem 11% retido; para pessoas físicas, 20%</small></label>
+    <select id="inssm"><option value="20">20% — atende pessoas físicas</option><option value="11">11% — atende só empresas (retenção)</option></select>
 
-  <label for="desp">Despesas dedutíveis no IR (por ano)<small>Livro-caixa do autônomo; no aluguel: IPTU, condomínio, taxa da administradora</small></label>
-  <div class="money"><span>R$</span><input id="desp" type="number" inputmode="decimal" min="0" step="500" value="12000"></div>
+    <div class="two">
+      <div><label for="iss">ISS fixo do autônomo<small>R$ por mês, se houver</small></label><input id="iss" type="number" inputmode="decimal" min="0" step="10" value="0"></div>
+      <div><label for="rep">CBS/IBS repassado<small>% embutido no preço</small></label><input id="rep" type="number" inputmode="decimal" min="0" max="100" step="5" value="0"></div>
+    </div>
+  </div>
+
+  <div id="imvBox" hidden>
+    <label for="imv">Quantos imóveis você aluga?<small>Cada imóvel dá um redutor social de R$ 600 por mês na base do CBS/IBS</small></label>
+    <input id="imv" type="number" inputmode="numeric" min="0" step="1" value="1">
+  </div>
 
   <div id="frBox" class="check" hidden>
     <input id="fr" type="checkbox" checked>
-    <label for="fr" style="margin:0;font-weight:500">No Simples, pagar pró-labore de 28% da receita (Fator R → Anexo III em vez do V)</label>
+    <label for="fr">No Simples, pagar pró-labore de 28% da receita (Fator R → Anexo III em vez do V)</label>
   </div>
 </section>
 
 <style>
+.mt{width:100%;border-collapse:collapse}
+.mt th{font-size:13px;text-align:left;color:var(--mute);font-weight:600;padding:0 6px 8px}
+.mt td{padding:4px 6px}
+.mt td:first-child{font-weight:600;width:56px}
+.mt input{min-height:40px;padding:8px 10px}
+.mt tfoot td{font-weight:700;padding-top:10px;border-top:1px solid var(--line)}
+.fill{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.fill label{margin:0 0 4px;font-size:13px}
+@media(max-width:600px){.fill{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fill button{grid-column:1/-1}.mt td:first-child{width:auto}}
+</style>
+<section class="panel" aria-label="Valores mensais">
+  <h3 style="font-size:20px;margin-bottom:4px">Mês a mês em 2027</h3>
+  <p style="margin:0 0 14px;color:var(--mute);font-size:14px">Compras com nota geram crédito de CBS/IBS no regime regular. Compras e despesas do negócio entram no livro-caixa do IR.</p>
+  <div class="fill">
+    <div><label for="fR">Receita padrão</label><input id="fR" type="number" inputmode="decimal" min="0" step="100" value="6000"></div>
+    <div><label for="fC">Compras c/ nota</label><input id="fC" type="number" inputmode="decimal" min="0" step="50" value="500"></div>
+    <div><label for="fD">Outras despesas</label><input id="fD" type="number" inputmode="decimal" min="0" step="50" value="1000"></div>
+    <button id="apply" type="button">Aplicar aos 12 meses</button>
+  </div>
+  <div class="scroll"><table class="mt stack">
+    <thead><tr><th>Mês</th><th>Receita (R$)</th><th>Compras c/ nota (R$)</th><th>Outras despesas (R$)</th></tr></thead>
+    <tbody id="mrows"></tbody>
+    <tfoot><tr><td>Total</td><td id="tR"></td><td id="tC"></td><td id="tD"></td></tr></tfoot>
+  </table></div>
+</section>
+</div>
+
+<style>
+.res{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:start}
+@media(max-width:900px){.res{grid-template-columns:minmax(0,1fr)}}
 .verdict{background:var(--navy);color:#fff;border-radius:14px;padding:24px;border-left:5px solid var(--gold)}
 .verdict .k{color:#AEB8C2;font-size:14px}
-.verdict h2{font-size:clamp(24px,3.6vw,34px);margin:6px 0 8px}
+.verdict h2{font-size:clamp(24px,3.4vw,32px);margin:6px 0 8px}
 .verdict .big{font-size:clamp(30px,5vw,44px);font-weight:700;letter-spacing:-.02em}
-.verdict p{margin:6px 0 0;color:#dbe1e7}
-.rows{margin-top:18px;display:grid;gap:12px}
+.verdict p{margin:8px 0 0;color:#dbe1e7}
+.aviso{margin:12px 0 0;padding:12px 14px;font-size:14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px}
+.rows{display:grid;gap:12px}
 .row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .row.best{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .row.na{opacity:.6}
@@ -90,20 +134,78 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outl
 .bar{height:10px;background:var(--bg);border-radius:6px;margin:10px 0 8px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--mute);border-radius:6px;transition:width .4s}
 .best .bar i{background:var(--gold)}
-.det{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.det{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mute)}
 .tag{font-size:12px;font-weight:600;background:var(--gold);color:#111820;padding:2px 8px;border-radius:20px;margin-left:8px}
 .why{font-size:14px;color:var(--mute);margin-top:4px}
-.aviso{margin:12px 0 0;padding:12px 14px;font-size:14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;color:var(--ink)}
 </style>
-<section aria-live="polite">
-  <div class="verdict" id="ver"></div>
-  <p class="aviso"><b>Material educacional.</b> Os valores são estimativas feitas a partir de premissas simplificadas e não constituem consultoria nem garantia de resultado. A escolha do regime depende de análise individual com advogado ou contador.</p>
+<div class="res" aria-live="polite">
+  <div>
+    <div class="verdict" id="ver"></div>
+    <p class="aviso"><b>Material educacional.</b> Os valores são estimativas feitas a partir de premissas simplificadas e não constituem consultoria nem garantia de resultado. A escolha do regime depende de análise individual com advogado ou contador.</p>
+  </div>
   <div class="rows" id="rows"></div>
-</section>
 </div>
 
 <style>
-.notes{margin:28px 0 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.dash{margin-top:28px}
+.dhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.dhead h2{font-size:clamp(24px,3.4vw,32px)}
+.dhead select{width:auto;max-width:100%}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi span{display:block;font-size:13px;color:var(--mute)}
+.kpi b{display:block;font-size:clamp(22px,2.6vw,28px);letter-spacing:-.01em;margin-top:2px}
+.kpi.g{border-color:var(--gold)}.kpi.g b{color:var(--gold)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:900px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.dgrid h3{font-size:18px;margin-bottom:12px}
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;height:220px;align-items:end}
+.col{display:flex;flex-direction:column-reverse;height:100%;justify-content:flex-start;position:relative}
+.col i{display:block;width:100%;transition:height .4s}
+.col i:first-child{border-radius:0 0 4px 4px}
+.col .l{background:var(--lucro)}.col .t{background:var(--gold)}.col .d{background:var(--desp)}
+.col .neg{background:#b3473b}
+.mlab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font-size:12px;color:var(--mute);text-align:center;margin-top:6px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:12px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.brk{display:grid;gap:10px}
+.brk div{font-size:14px}
+.brk .ln{display:flex;justify-content:space-between;gap:8px}
+.brk .tr{height:8px;background:var(--bg);border-radius:5px;margin-top:4px;overflow:hidden}
+.brk .tr i{display:block;height:100%;background:var(--gold);border-radius:5px}
+.cmp{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.cmp th,.cmp td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp th{font-size:13px;color:var(--mute);font-weight:600}
+.cmp tr.best td{font-weight:700}
+.cmp tr.best td:first-child::after{content:" ★";color:var(--gold)}
+</style>
+<section class="dash panel" aria-label="Resumo anual">
+  <div class="dhead">
+    <div><h2>Resumo anual de 2027</h2><div style="color:var(--mute);font-size:14px" id="dsub"></div></div>
+    <div><label for="dreg" style="margin:0 0 4px">Ver o painel do regime</label><select id="dreg"></select></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="dgrid">
+    <div>
+      <h3>Para onde vai cada mês</h3>
+      <div class="cols" id="cols" role="img" aria-label="Composição mensal da receita"></div>
+      <div class="mlab" id="mlab"></div>
+      <div class="leg"><span><i style="background:var(--lucro)"></i>Sobra líquida</span><span><i style="background:var(--gold)"></i>Tributos</span><span><i style="background:var(--desp)"></i>Compras e despesas</span></div>
+    </div>
+    <div>
+      <h3>Tributos do ano por tipo</h3>
+      <div class="brk" id="brk"></div>
+    </div>
+  </div>
+  <div class="scroll"><table class="cmp">
+    <thead><tr><th>Regime</th><th>Tributos no ano</th><th>Carga</th><th>Sobra líquida</th></tr></thead>
+    <tbody id="cmp"></tbody>
+  </table></div>
+</section>
+
+<style>
+.notes{margin:28px 0 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
 .notes h2{font-size:20px;margin-bottom:8px}
 .notes ul{margin:0;padding-left:18px;font-size:15px}
 .notes li{margin-bottom:6px}
@@ -117,18 +219,20 @@ footer{background:var(--navy);color:#AEB8C2;font-size:13px;padding:22px 0}
   <div class="panel">
     <h2>Como a conta é feita</h2>
     <ul>
-      <li><b>Nanoempreendedor:</b> receita abaixo de 50% do teto do MEI (R$ 55 mil em 2027) — não recolhe CBS/IBS. Paga INSS como contribuinte individual e IRPF pelo carnê-leão.</li>
-      <li><b>PF com CNPJ técnico:</b> regime regular de CBS/IBS sobre a receita, com redutor da atividade e crédito das compras com nota. Soma INSS e IRPF.</li>
-      <li><b>MEI:</b> DAS fixo mensal (5% do salário mínimo + ICMS/ISS). Teto de R$ 110 mil em 2027.</li>
-      <li><b>Simples Nacional:</b> alíquota efetiva do anexo (já com CBS/IBS no DAS) + INSS e IRPF do pró-labore; na advocacia (Anexo IV) soma a CPP de 20%.</li>
+      <li><b>Mês a mês:</b> INSS, ISS, CBS/IBS e IRPF são calculados em cada mês e somados no ano, como acontece na prática.</li>
+      <li><b>Nanoempreendedor:</b> receita anual abaixo de 50% do teto do MEI (R$ 55 mil) — sem CBS/IBS. Paga INSS como autônomo, ISS fixo, se houver, e IRPF pelo carnê-leão.</li>
+      <li><b>PF com CNPJ técnico:</b> CBS/IBS do mês com o redutor da atividade, menos o crédito das compras; crédito que sobra passa para o mês seguinte. A parte repassada ao preço é descontada do peso final.</li>
+      <li><b>Livro-caixa:</b> compras, despesas, INSS e ISS reduzem a base do IRPF mensal (tabela 2026 com o redutor da Lei 15.270/2025).</li>
+      <li><b>MEI:</b> DAS fixo nos 12 meses. <b>Simples:</b> alíquota efetiva do anexo pela receita do ano, mais INSS, CPP (Anexo IV) e IRPF do pró-labore, e retenção de 10% sobre lucros distribuídos acima de R$ 50 mil no mês.</li>
+      <li><b>Aluguel:</b> PF só recolhe CBS/IBS com receita anual acima de R$ 240 mil <i>e</i> mais de 3 imóveis; redutor social de R$ 600 por imóvel/mês.</li>
     </ul>
   </div>
   <div class="panel">
-    <h2>O que a calculadora não faz</h2>
+    <h2>O que ainda fica de fora</h2>
     <ul>
-      <li>Supõe que o tributo sai da sua margem; se você repassar ao preço, o peso real muda.</li>
-      <li>Não considera ISS/ICMS fora do DAS, redutor social do aluguel (R$ 600/imóvel), distribuição de lucros nem ajuste anual do IRPF.</li>
-      <li>Aluguel: a PF só vira contribuinte de CBS/IBS com receita acima de R$ 240 mil <i>e</i> mais de 3 imóveis.</li>
+      <li>Ajuste anual do IRPF (desconto simplificado, dependentes, outras rendas) e o imposto mínimo da alta renda (acima de R$ 600 mil/ano).</li>
+      <li>Simples no primeiro ano de atividade (receita proporcional) e a opção do Simples por recolher CBS/IBS por fora do DAS.</li>
+      <li>ISS de empresa fora do Simples e ICMS de comércio feito por pessoa física.</li>
       <li>Material educacional: confirme o enquadramento com seu advogado ou contador.</li>
     </ul>
   </div>
@@ -140,13 +244,15 @@ footer{background:var(--navy);color:#AEB8C2;font-size:13px;padding:22px 0}
 </details>
 </main>
 
-<footer><div class="wrap">Bruno Cavalcante Advocacia · OAB/SP 532.014 · Conteúdo de caráter informativo e educacional, em observância ao Código de Ética e Disciplina da OAB e ao Provimento nº 205/2021 do CFOAB; não substitui consulta profissional. · Premissas: CBS 10,4% + IBS 0,1% (Resolução do Senado, dez/2026; LC 214/2025), teto MEI R$ 110 mil (LC 238/2026), salário mínimo R$ 1.743.</div></footer>
+<footer><div class="wrap">Bruno Cavalcante Advocacia · OAB/SP 532.014 · Conteúdo de caráter informativo e educacional, em observância ao Código de Ética e Disciplina da OAB e ao Provimento nº 205/2021 do CFOAB; não substitui consulta profissional. · Premissas: CBS 10,4% + IBS 0,1% (Resolução do Senado, dez/2026; LC 214/2025), teto MEI R$ 110 mil (LC 238/2026), salário mínimo R$ 1.743, IRPF e dividendos pela Lei 15.270/2025.</div></footer>
 
 <script>
 {
+const MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 const P=[
- ['cbs','CBS 2027 (%)',10.4],['ibs','IBS 2027 (%)',0.1],['nano','Limite nano (R$)',55000],['mei','Teto MEI (R$)',110000],
- ['sm','Salário mínimo (R$)',1743],['inss','INSS contribuinte individual (%)',20],['teto','Teto do INSS mensal (R$)',8475.55],['alug','Limite aluguel PF (R$)',240000]
+ ['cbs','CBS 2027 (%)',10.4],['ibs','IBS 2027 (%)',0.1],['nano','Limite nano no ano (R$)',55000],['mei','Teto MEI no ano (R$)',110000],
+ ['sm','Salário mínimo (R$)',1743],['teto','Teto do INSS mensal (R$)',8475.55],['alug','Limite aluguel PF no ano (R$)',240000],
+ ['rs','Redutor social aluguel (R$/imóvel/mês)',600],['divl','Lucro mensal isento de retenção (R$)',50000],['divr','Retenção sobre lucros (%)',10]
 ];
 const A={
  servicos:{n:'Serviços em geral (consultoria, TI, design, manutenção)',red:0,sn:'III',mei:1,das:5},
@@ -169,11 +275,22 @@ const LIM=[180000,360000,720000,1800000,3600000,4800000];
 const $=i=>document.getElementById(i);
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const pct=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const sum=a=>a.reduce((s,x)=>s+x,0);
+const Z=()=>Array(12).fill(0);
+
 $('atv').innerHTML=Object.entries(A).map(([k,a])=>`<option value="${k}">${a.n}</option>`).join('');
 $('params').innerHTML=P.map(([k,l,v])=>`<div><label for="p_${k}">${l}</label><input id="p_${k}" type="number" step="any" value="${v}"></div>`).join('');
+const cell=(p,i,v,s)=>`<td><input id="${p}${i}" type="number" inputmode="decimal" min="0" step="${s}" value="${v}" aria-label="${MES[i]}"></td>`;
+$('mrows').innerHTML=MES.map((m,i)=>`<tr><td>${m}</td>${cell('r',i,6000,100)}${cell('c',i,500,50)}${cell('d',i,1000,50)}</tr>`).join('');
+$('mlab').innerHTML=MES.map(m=>`<span>${m}</span>`).join('');
 const num=i=>Math.max(0,parseFloat($(i).value)||0);
 
-function irM(b){ // IRPF mensal 2026/2027 com redutor da Lei 15.270/2025
+$('apply').addEventListener('click',()=>{
+ const v={r:$('fR').value,c:$('fC').value,d:$('fD').value};
+ for(let i=0;i<12;i++)for(const k in v){const e=$(k+i);e.value=v[k];e.dispatchEvent(new Event('input',{bubbles:true}))}
+});
+
+function irM(b){ // IRPF mensal com redutor da Lei 15.270/2025
  b=Math.max(0,b);
  const f=[[2428.80,0,0],[2826.65,.075,182.16],[3751.05,.15,394.16],[4664.68,.225,675.49],[1e12,.275,908.73]].find(x=>b<=x[0]);
  let t=Math.max(0,b*f[1]-f[2]);
@@ -182,45 +299,100 @@ function irM(b){ // IRPF mensal 2026/2027 com redutor da Lei 15.270/2025
 }
 function eff(an,r){const i=LIM.findIndex(l=>r<=l);if(i<0)return null;const [al,pd]=T[an][i];return r>0?Math.max(0,(r*al/100-pd)/r):0}
 
+let last=null;
 function calc(){
  const p=Object.fromEntries(P.map(([k])=>[k,num('p_'+k)]));
- const r=num('rec'),c=num('comp'),d=num('desp'),k=$('atv').value,a=A[k],m=r/12,fr=$('fr').checked;
- $('frBox').hidden=a.sn!=='R';
- const iva=(p.cbs+p.ibs)/100;
- const inssPF=a.alug?0:Math.min(m,p.teto)*p.inss/100*12;
- const irPF=12*irM(m-d/12-inssPF/12);
+ const k=$('atv').value,a=A[k],fr=$('fr').checked;
+ const R=MES.map((_,i)=>num('r'+i)),C=MES.map((_,i)=>num('c'+i)),D=MES.map((_,i)=>num('d'+i));
+ const tR=sum(R),tC=sum(C),tD=sum(D);
+ $('tR').textContent=brl(tR);$('tC').textContent=brl(tC);$('tD').textContent=brl(tD);
+ $('frBox').hidden=a.sn!=='R';$('pfBox').hidden=!!a.alug;$('imvBox').hidden=!a.alug;
+ const ivaR=(p.cbs+p.ibs)/100,inssR=num('inssm')/100,issF=num('iss'),rep=Math.min(100,num('rep'))/100,imv=num('imv');
+
+ // pessoa física: com ou sem CBS/IBS
+ function pf(withIva){
+  const inss=Z(),iss=Z(),ir=Z(),cb=Z(),rp=Z();let saldo=0;
+  for(let i=0;i<12;i++){
+   if(!a.alug){inss[i]=R[i]>0?Math.min(R[i],p.teto)*inssR:0;iss[i]=R[i]>0?issF:0}
+   if(withIva){
+    const base=a.alug?Math.max(0,R[i]-p.rs*imv):R[i];
+    const deb=base*ivaR*(1-a.red),cred=a.alug?0:C[i]*ivaR;
+    let x=deb-cred-saldo;if(x<0){saldo=-x;x=0}else saldo=0;
+    cb[i]=x;rp[i]=-Math.min(x,deb*rep);
+   }
+   const ded=a.alug?D[i]:C[i]+D[i]+inss[i]+iss[i];
+   ir[i]=irM(R[i]-ded);
+  }
+  return [['CBS + IBS',cb],['(−) CBS/IBS repassado no preço',rp],['INSS',inss],['ISS fixo',iss],['IRPF carnê-leão',ir]].filter(x=>x[1].some(v=>v));
+ }
  const out=[];
- // 1. fora do IBS/CBS
  if(a.alug){
-  out.push({n:'Pessoa física fora do IBS/CBS',ok:r<=p.alug,why:`Só vale com receita até ${brl(p.alug)} (ou até 3 imóveis).`,parts:[['IRPF carnê-leão',irPF]]});
+  out.push({n:'Pessoa física fora do IBS/CBS',ok:tR<=p.alug||imv<=3,why:`Só vale com receita até ${brl(p.alug)} no ano ou até 3 imóveis.`,parts:pf(false)});
+  out.push({n:'Pessoa física contribuinte de IBS/CBS',ok:true,parts:pf(true),note:`Redutor de 70% e redutor social de ${brl(p.rs*imv)}/mês`});
  }else{
-  out.push({n:'Nanoempreendedor (sem CNPJ técnico)',ok:r<p.nano,why:`Exige receita abaixo de ${brl(p.nano)}.`,parts:[['INSS',inssPF],['IRPF carnê-leão',irPF]]});
+  out.push({n:'Nanoempreendedor (sem CNPJ técnico)',ok:tR<p.nano,why:`Exige receita anual abaixo de ${brl(p.nano)}.`,parts:pf(false)});
+  out.push({n:'Pessoa física com CNPJ técnico',ok:true,parts:pf(true),note:a.red?`Redutor de ${a.red*100}% da atividade aplicado`:''});
+  const das=Z().map(()=>p.sm*.05+(a.das||0));
+  out.push({n:'MEI',ok:a.mei&&tR<=p.mei,why:a.mei?`Teto de ${brl(p.mei)} no ano.`:'Atividade não permitida no MEI.',parts:[['DAS fixo',das]]});
  }
- // 2. regime regular
- const ivaDev=Math.max(0,r*iva*(1-a.red)-c*iva);
- out.push({n:a.alug?'Pessoa física contribuinte de IBS/CBS':'Pessoa física com CNPJ técnico (regime regular)',ok:true,parts:[['CBS + IBS',ivaDev],...(a.alug?[]:[['INSS',inssPF]]),['IRPF carnê-leão',irPF]],note:a.red?`Redutor de ${a.red*100}% da atividade aplicado`:''});
- // 3. MEI
- if(!a.alug)out.push({n:'MEI',ok:a.mei&&r<=p.mei,why:a.mei?`Teto de ${brl(p.mei)} em 2027.`:'Atividade não permitida no MEI.',parts:[['DAS fixo (12 meses)',12*(p.sm*.05+(a.das||0))]]});
- // 4. Simples
  if(a.sn){
-  const an=a.sn==='R'?(fr?'III':'V'):a.sn,e=eff(an,r);
-  const pl=(a.sn==='R'&&fr)?Math.max(p.sm,.28*m):p.sm,ip=.11*Math.min(pl,p.teto);
-  out.push({n:`Simples Nacional — Anexo ${an}`,ok:e!==null,why:'Receita acima de R$ 4,8 milhões.',parts:e===null?[]:[['DAS (com CBS/IBS)',r*e],['INSS pró-labore',12*ip],...(an==='IV'?[['CPP 20% (Anexo IV)',12*.2*pl]]:[]),['IRPF pró-labore',12*irM(pl-ip)]],note:e!==null?`Alíquota efetiva ${pct(e)} · pró-labore ${brl(pl)}/mês`:''});
+  const an=a.sn==='R'?(fr?'III':'V'):a.sn,e=eff(an,tR);
+  const das=Z(),ip=Z(),cpp=Z(),irp=Z(),div=Z();
+  if(e!==null)for(let i=0;i<12;i++){
+   const pl=(a.sn==='R'&&fr)?Math.max(p.sm,.28*R[i]):p.sm;
+   das[i]=R[i]*e;ip[i]=.11*Math.min(pl,p.teto);cpp[i]=an==='IV'?.2*pl:0;irp[i]=irM(pl-ip[i]);
+   const lucro=R[i]-C[i]-D[i]-das[i]-pl-cpp[i];
+   div[i]=lucro>p.divl?lucro*p.divr/100:0;
+  }
+  out.push({n:`Simples Nacional — Anexo ${an}`,ok:e!==null,why:'Receita acima de R$ 4,8 milhões no ano.',
+   parts:[['DAS (com CBS/IBS)',das],['INSS do pró-labore',ip],['CPP 20% (Anexo IV)',cpp],['IRPF do pró-labore',irp],['IR retido sobre lucros',div]].filter(x=>x[1].some(v=>v)),
+   note:e!==null?`Alíquota efetiva ${pct(e)} · pró-labore ${a.sn==='R'&&fr?'de 28% da receita':'de 1 salário mínimo'}`:''});
  }
- out.forEach(o=>o.t=o.parts.reduce((s,x)=>s+x[1],0));
+ out.forEach(o=>{o.m=Z();o.parts.forEach(([,arr])=>arr.forEach((v,i)=>o.m[i]+=v));o.t=sum(o.m)});
  const ok=out.filter(o=>o.ok).sort((x,y)=>x.t-y.t),na=out.filter(o=>!o.ok);
  const best=ok[0],worst=ok[ok.length-1],max=Math.max(...ok.map(o=>o.t),1);
- $('ver').innerHTML=r<=0?'<div class="k">Informe sua receita anual para ver o resultado.</div>':
-  `<div class="k">Opção mais leve para ${brl(r)} por ano</div><h2></h2><div class="big">${brl(best.t)}<span style="font-size:18px;font-weight:500"> /ano · ${pct(best.t/r)} da receita</span></div>`+
-  (ok.length>1&&worst.t>best.t?`<p>Economia de <b>${brl(worst.t-best.t)}</b> por ano em relação à opção mais cara (${worst.n}).</p>`:'');
- if(r>0)$('ver').querySelector('h2').textContent=best.n;
- $('rows').innerHTML=[...ok,...na].map(o=>`<div class="row${o===best&&r>0?' best':''}${o.ok?'':' na'}">
-  <div class="rh"><b>${o.n}${o===best&&r>0?'<span class="tag">Mais leve</span>':''}</b><span class="v">${o.ok?brl(o.t):'Não se aplica'}</span></div>
-  ${o.ok?`<div class="bar"><i style="width:${(o.t/max*100).toFixed(1)}%"></i></div>
-  <div class="det">${o.parts.map(([l,v])=>`<span>${l}: ${brl(v)}</span>`).join('')}${r>0?`<span>Carga: ${pct(o.t/r)}</span>`:''}</div>${o.note?`<div class="why">${o.note}</div>`:''}`:`<div class="why">${o.why}</div>`}
+
+ $('ver').innerHTML=tR<=0?'<div class="k">Preencha a receita dos meses para ver o resultado.</div>':
+  `<div class="k">Opção mais leve para ${brl(tR)} de receita no ano</div><h2></h2><div class="big">${brl(best.t)}<span style="font-size:18px;font-weight:500"> /ano · ${pct(best.t/tR)} da receita</span></div>`+
+  (ok.length>1&&worst.t>best.t?`<p>Economia de <b>${brl(worst.t-best.t)}</b> no ano em relação à opção mais cara (${worst.n}).</p>`:'');
+ if(tR>0)$('ver').querySelector('h2').textContent=best.n;
+
+ $('rows').innerHTML=[...ok,...na].map(o=>`<div class="row${o===best&&tR>0?' best':''}${o.ok?'':' na'}">
+  <div class="rh"><b>${o.n}${o===best&&tR>0?'<span class="tag">Mais leve</span>':''}</b><span class="v">${o.ok?brl(o.t):'Não se aplica'}</span></div>
+  ${o.ok?`<div class="bar"><i style="width:${Math.max(0,o.t/max*100).toFixed(1)}%"></i></div>
+  <div class="det">${o.parts.map(([l,v])=>`<span>${l}: ${brl(sum(v))}</span>`).join('')}${tR>0?`<span>Carga: ${pct(o.t/tR)}</span>`:''}</div>${o.note?`<div class="why">${o.note}</div>`:''}`:`<div class="why">${o.why}</div>`}
  </div>`).join('');
+
+ // painel anual
+ const sel=$('dreg'),prev=sel.value;
+ sel.innerHTML=ok.map((o,i)=>`<option value="${i}">${i===0?'★ ':''}${o.n}</option>`).join('');
+ const keep=ok.findIndex(o=>o.n===prev);
+ sel.value=String(keep>=0&&last===k?keep:0);
+ last=k;
+ last_ok=ok;lastData={R,C,D,tR,tC,tD,best};
+ dash();
 }
-document.addEventListener('input',calc);document.addEventListener('change',calc);
+let last_ok=[],lastData=null;
+function dash(){
+ const o=last_ok[+$('dreg').value]||last_ok[0];if(!o)return;
+ const {R,C,D,tR,tC,tD,best}=lastData,desp=tC+tD,sobra=tR-desp-o.t;
+ $('dsub').textContent=o===best?'Regime mais leve para os seus números':'Comparando com o regime mais leve';
+ $('kpis').innerHTML=[
+  ['Receita no ano',brl(tR)],['Compras e despesas',brl(desp)],['Tributos no ano',brl(o.t),'g'],
+  ['Sobra líquida',brl(sobra)],['Carga sobre a receita',tR>0?pct(o.t/tR):'—'],['Média mensal de tributos',brl(o.t/12)]
+ ].map(([l,v,c])=>`<div class="kpi ${c||''}"><span>${l}</span><b>${v}</b></div>`).join('');
+ const top=Math.max(...R.map((r,i)=>Math.max(r,C[i]+D[i]+Math.max(0,o.m[i]))),1);
+ $('cols').innerHTML=R.map((r,i)=>{
+  const d=C[i]+D[i],t=Math.max(0,o.m[i]),l=r-d-t,h=x=>(Math.max(0,x)/top*100).toFixed(1)+'%';
+  return `<div class="col" title="${MES[i]}: receita ${brl(r)} · despesas ${brl(d)} · tributos ${brl(t)} · sobra ${brl(l)}"><i class="d" style="height:${h(d)}"></i><i class="t" style="height:${h(t)}"></i><i class="${l<0?'neg':'l'}" style="height:${h(Math.abs(l))}"></i></div>`;
+ }).join('');
+ const pos=o.parts.filter(([,v])=>sum(v)>0),mx=Math.max(...pos.map(([,v])=>sum(v)),1);
+ $('brk').innerHTML=o.parts.map(([l,v])=>{const s=sum(v);return `<div><div class="ln"><span>${l}</span><b>${brl(s)}</b></div>${s>0?`<div class="tr"><i style="width:${(s/mx*100).toFixed(1)}%"></i></div>`:''}</div>`}).join('')||'<div>Sem tributos no período.</div>';
+ $('cmp').innerHTML=last_ok.map(x=>`<tr class="${x===best?'best':''}"><td>${x.n}</td><td>${brl(x.t)}</td><td>${tR>0?pct(x.t/tR):'—'}</td><td>${brl(tR-desp-x.t)}</td></tr>`).join('');
+}
+$('dreg').addEventListener('change',dash);
+document.addEventListener('input',e=>{if(e.target.id!=='dreg')calc()});
+document.addEventListener('change',e=>{if(e.target.id!=='dreg')calc()});
 calc();
 }
 </script>
