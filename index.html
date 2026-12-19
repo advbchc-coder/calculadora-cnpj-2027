@@ -479,7 +479,7 @@ const UFIC=5.0996,UFG=4.5106;
 const PIRA={medico:1573.63,dentista:1573.63,psicologo:1573.63,fisioterapeuta:1573.63,nutricionista:1573.63,enfermeiro:1573.63,advogado:1573.63,contador:1573.63,engenheiro:1573.63,veterinario:1573.63,administrador:1779.57,programador:1573.63,designer:1423.65,fotografo:765.20,professor:854.10,manicure:640.60,cabeleireiro:640.60,esteticista:640.60,maquiador:640.60,pintor:382.34,eletricista:382.34,encanador:382.34,jardineiro:640.60,diarista:640.60};
 const m2=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const ISSDB={
- 'São Paulo':{fonte:'Lei municipal 14.864/2008',f:()=>[{l:'Isento: autônomo pessoa física inscrito no CCM',v:0}]},
+ 'São Paulo':{fonte:'Lei municipal 14.864/2008. A isenção exige inscrição como pessoa física no CCM (Cadastro de Contribuintes Mobiliários); sem ela, quem contrata retém o ISS de 2% a 5%. A isenção não alcança a TFE, devida se o endereço for comercial ou residencial aberto ao público',f:()=>[{l:'Isento: autônomo pessoa física inscrito no CCM',v:0}]},
  'Campinas':{fonte:'Prefeitura de Campinas (inscrição do autônomo), UFIC 2026 = R$ 5,0996',f:k=>SUP.has(k)?[
    {l:'Mais de 5 anos de registro no conselho: 50 UFIC/mês',v:50*UFIC},
    {l:'De 3 a 5 anos de registro: 25 UFIC/mês',v:25*UFIC},
