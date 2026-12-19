@@ -249,7 +249,7 @@ footer{background:var(--navy);color:#AEB8C2;font-size:13px;padding:22px 0}
     <h2>Como a conta é feita</h2>
     <ul>
       <li><b>Mês a mês:</b> INSS, ISS, CBS/IBS e IRPF são calculados em cada mês e somados no ano, como acontece na prática.</li>
-      <li><b>Nanoempreendedor:</b> receita anual abaixo de 50% do teto do MEI (R$ 55 mil) — sem CBS/IBS. Paga INSS como autônomo, ISS fixo, se houver, e IRPF pelo carnê-leão.</li>
+      <li><b>Nanoempreendedor:</b> receita anual abaixo de 50% do teto do MEI (R$ 55 mil) e ocupação permitida ao MEI — sem CBS/IBS. Profissões regulamentadas (advogado, médico, dentista, contador etc.) não entram. Paga INSS como autônomo, ISS fixo, se houver, e IRPF pelo carnê-leão.</li>
       <li><b>PF com CNPJ técnico:</b> CBS/IBS do mês com o redutor da atividade, menos o crédito das compras; crédito que sobra passa para o mês seguinte. A parte repassada ao preço é descontada do peso final.</li>
       <li><b>ISS fixo:</b> escolhendo o município, a calculadora preenche o valor mensal para a profissão quando tem a tabela oficial (São Paulo, Campinas, Guarulhos, Piracicaba e Santo André). Nos demais, o valor é digitado. O ISS fixo entra no nano e na PF com CNPJ técnico; no MEI e no Simples ele já está no DAS.</li>
       <li><b>CBS/IBS repassado:</b> o perfil de clientes sugere o percentual embutido no preço: 100% para empresas do regime regular, que tomam crédito (LC 214/2025, art. 47), e 0% para consumidor final.</li>
@@ -291,8 +291,8 @@ const S=(red,sn,mei,das,x)=>Object.assign({red,sn,mei,das},x||{});
 const TR_P={tp:'pass',dica:'Motorista: só 25% da receita conta para o limite do nanoempreendedor; IR sobre 60% da receita; INSS e SEST/SENAT sobre 20% da receita.'};
 const TR_C={tp:'carga',dica:'Entregador: só 25% da receita conta para o limite do nanoempreendedor; IR sobre 10% da receita (transporte de carga); INSS e SEST/SENAT sobre 20% da receita.'};
 const OBRA={dica:'Serviço de construção civil: redução de 50% no CBS/IBS; no Simples, Anexo IV (CPP de 20% sobre o pró-labore fora do DAS).'};
-const SAU={dica:'Serviço de saúde: redução de 60% no CBS/IBS. Profissão regulamentada: não pode ser MEI.'};
-const REG={dica:'Profissão intelectual regulamentada: redução de 30% no CBS/IBS e não pode ser MEI.'};
+const SAU={dica:'Serviço de saúde: redução de 60% no CBS/IBS. Profissão regulamentada: não pode ser MEI nem nanoempreendedor; como pessoa física, precisa do CNPJ técnico.'};
+const REG={dica:'Profissão intelectual regulamentada: redução de 30% no CBS/IBS. Não pode ser MEI nem nanoempreendedor; como pessoa física, precisa do CNPJ técnico.'};
 const G=[
  ['Transporte e entregas',[
   ['motorista','Motorista de aplicativo ou taxista',S(0,'III',1,5,TR_P)],
@@ -318,7 +318,7 @@ const G=[
   ['nutricionista','Nutricionista',S(.6,'R',0,0,SAU)],
   ['enfermeiro','Enfermeiro(a)',S(.6,'R',0,0,SAU)]]],
  ['Profissões regulamentadas',[
-  ['advogado','Advogado(a)',S(.3,'IV',0,0,{dica:'Redução de 30% no CBS/IBS. No Simples, Anexo IV: a CPP de 20% sobre o pró-labore é paga fora do DAS.'})],
+  ['advogado','Advogado(a)',S(.3,'IV',0,0,{dica:'Redução de 30% no CBS/IBS. Não pode ser MEI nem nanoempreendedor: como pessoa física, precisa do CNPJ técnico. No Simples, Anexo IV: a CPP de 20% sobre o pró-labore é paga fora do DAS.'})],
   ['contador','Contador(a)',S(.3,'III',0,0,REG)],
   ['engenheiro','Engenheiro(a) / arquiteto(a)',S(.3,'R',0,0,REG)],
   ['veterinario','Médico(a) veterinário(a)',S(.3,'III',0,0,REG)],
@@ -326,8 +326,8 @@ const G=[
   ['administrador','Administrador(a) / economista',S(.3,'R',0,0,REG)]]],
  ['Educação, tecnologia e criação',[
   ['professor','Professor(a) particular / instrutor(a) de idiomas',S(0,'III',1,5,{dica:'Aulas particulares e cursos livres: considerada sem redução; o redutor de 60% da educação vale para os cursos listados na LC 214/2025.'})],
-  ['programador','Programador(a) / desenvolvedor(a)',S(0,'R',0,0,{dica:'Não pode ser MEI. No Simples, Anexo III ou V conforme o Fator R.'})],
-  ['designer','Designer / social media',S(0,'R',0,0,{dica:'Em regra não pode ser MEI. No Simples, Anexo III ou V conforme o Fator R.'})],
+  ['programador','Programador(a) / desenvolvedor(a)',S(0,'R',0,0,{dica:'Fora da lista do MEI, por isso também não pode ser nanoempreendedor. No Simples, Anexo III ou V conforme o Fator R.'})],
+  ['designer','Designer / social media',S(0,'R',0,0,{dica:'Em regra fora da lista do MEI, por isso também não pode ser nanoempreendedor. No Simples, Anexo III ou V conforme o Fator R.'})],
   ['fotografo','Fotógrafo(a)',S(0,'III',1,5)]]],
  ['Comércio e produção',[
   ['confeiteiro','Confeiteiro(a) / boleiro(a)',S(0,'II',1,1)],
@@ -409,7 +409,7 @@ function calc(){
   out.push({n:'Pessoa física contribuinte de IBS/CBS',ok:true,parts:pf(true),note:`Redutor de 70% e redutor social de ${brl(p.rs*imv)}/mês`});
  }else{
   const tNano=tp?tR*.25:tR;
-  out.push({n:'Nanoempreendedor (sem CNPJ técnico)',ok:tNano<p.nano,why:tp?`Exige receita anual abaixo de ${brl(p.nano*4)} (só 25% conta para o limite).`:`Exige receita anual abaixo de ${brl(p.nano)}.`,parts:pf(false),note:tp?`Para o limite conta 25% da receita: ${brl(tNano)}`:''});
+  out.push({n:'Nanoempreendedor (sem CNPJ técnico)',ok:a.mei&&tNano<p.nano,why:!a.mei?'Só vale para ocupações permitidas ao MEI. Profissão regulamentada ou fora da lista do MEI não pode ser nanoempreendedor (LC 214/2025, art. 26, IV, que remete ao art. 18-A, §§ 4º e 4º-B, da LC 123/2006).':tp?`Exige receita anual abaixo de ${brl(p.nano*4)} (só 25% conta para o limite).`:`Exige receita anual abaixo de ${brl(p.nano)}.`,parts:pf(false),note:tp?`Para o limite conta 25% da receita: ${brl(tNano)}`:''});
   out.push({n:'Pessoa física com CNPJ técnico',ok:true,parts:pf(true),note:a.red?`Redutor de ${a.red*100}% da atividade aplicado`:''});
   const das=Z().map(()=>p.sm*.05+(a.das||0));
   out.push({n:'MEI',ok:a.mei&&tR<=p.mei,why:a.mei?`Teto de ${brl(p.mei)} no ano.`:'Atividade não permitida no MEI.',parts:[['DAS fixo',das]]});
