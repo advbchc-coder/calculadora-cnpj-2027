@@ -60,6 +60,10 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outl
 [hidden]{display:none!important}
 .dica{margin:8px 0 0;font-size:13px;color:var(--mute);border-left:3px solid var(--gold);padding:2px 0 2px 10px}
 button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer}
+details.base{margin-top:14px;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+details.base summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details.base p{margin:8px 0 0}
+.dica a{color:inherit}
 button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 </style>
 <main class="wrap">
@@ -74,10 +78,32 @@ button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
     <label for="inssm">INSS como autônomo (PF)<small>Quem presta serviço só para empresas tem 11% retido; para pessoas físicas, 20%</small></label>
     <select id="inssm"><option value="20">20% — atende pessoas físicas</option><option value="11">11% — atende só empresas (retenção)</option></select>
 
+    <label for="mun">Município onde você presta serviço<small>Preenche o ISS fixo do autônomo conforme a sua profissão</small></label>
+    <select id="mun"></select>
+    <div id="issfBox" hidden><label for="issf">Seu enquadramento no município</label><select id="issf"></select></div>
+    <p id="issdica" class="dica" hidden></p>
+
+    <label for="cli">Perfil dos seus clientes<small>Define quanto do CBS/IBS dá para embutir no preço</small></label>
+    <select id="cli">
+      <option value="0">Só pessoas físicas (consumidor final) — 0%</option>
+      <option value="25">Maioria pessoas físicas ou empresas do Simples/MEI — 25%</option>
+      <option value="50">Metade pessoas físicas, metade empresas do regime regular — 50%</option>
+      <option value="100">Empresas do regime regular, que tomam crédito — 100%</option>
+      <option value="x">Personalizado (digite o percentual)</option>
+    </select>
+
     <div class="two">
       <div><label for="iss">ISS fixo do autônomo<small>R$ por mês, se houver</small></label><input id="iss" type="number" inputmode="decimal" min="0" step="10" value="0"></div>
       <div><label for="rep">CBS/IBS repassado<small>% embutido no preço</small></label><input id="rep" type="number" inputmode="decimal" min="0" max="100" step="5" value="0"></div>
     </div>
+
+    <details class="base">
+      <summary>Por que esses percentuais de repasse?</summary>
+      <p><b>Empresa no regime regular:</b> ela recupera como crédito o CBS/IBS destacado na sua nota (LC 214/2025, art. 47). Para ela o tributo é neutro, então em tese aceita pagar o preço com o tributo por cima. Por isso a sugestão é 100%, que pode cair se o cliente negociar forte.</p>
+      <p><b>Empresa do Simples ou MEI:</b> quem recolhe pelo Simples não aproveita crédito de CBS/IBS (LC 214/2025, art. 47, §9º, I). Para ela o tributo vira custo, como para o consumidor.</p>
+      <p><b>Pessoa física:</b> o consumidor final não recupera nada. Embutir o tributo é aumento de preço e esbarra na concorrência, por isso 0% é a premissa conservadora.</p>
+      <p><b>Perfis mistos:</b> 25% e 50% são médias ponderadas aproximadas da carteira. São premissas da calculadora, não regra legal: ajuste ao seu caso.</p>
+    </details>
   </div>
 
   <div id="imvBox" hidden>
@@ -225,6 +251,8 @@ footer{background:var(--navy);color:#AEB8C2;font-size:13px;padding:22px 0}
       <li><b>Mês a mês:</b> INSS, ISS, CBS/IBS e IRPF são calculados em cada mês e somados no ano, como acontece na prática.</li>
       <li><b>Nanoempreendedor:</b> receita anual abaixo de 50% do teto do MEI (R$ 55 mil) — sem CBS/IBS. Paga INSS como autônomo, ISS fixo, se houver, e IRPF pelo carnê-leão.</li>
       <li><b>PF com CNPJ técnico:</b> CBS/IBS do mês com o redutor da atividade, menos o crédito das compras; crédito que sobra passa para o mês seguinte. A parte repassada ao preço é descontada do peso final.</li>
+      <li><b>ISS fixo:</b> escolhendo o município, a calculadora preenche o valor mensal para a profissão quando tem a tabela oficial (São Paulo, Campinas, Guarulhos, Piracicaba e Santo André). Nos demais, o valor é digitado. O ISS fixo entra no nano e na PF com CNPJ técnico; no MEI e no Simples ele já está no DAS.</li>
+      <li><b>CBS/IBS repassado:</b> o perfil de clientes sugere o percentual embutido no preço: 100% para empresas do regime regular, que tomam crédito (LC 214/2025, art. 47), e 0% para consumidor final.</li>
       <li><b>Livro-caixa:</b> compras, despesas, INSS e ISS reduzem a base do IRPF mensal (tabela 2026 com o redutor da Lei 15.270/2025).</li>
       <li><b>MEI:</b> DAS fixo nos 12 meses. <b>Simples:</b> alíquota efetiva do anexo pela receita do ano, mais INSS, CPP (Anexo IV) e IRPF do pró-labore, e retenção de 10% sobre lucros distribuídos acima de R$ 50 mil no mês.</li>
       <li><b>Por profissão:</b> cada profissão traz o redutor de CBS/IBS (30% regulamentadas, 50% construção civil, 60% saúde, 70% locação), o anexo do Simples e se pode ser MEI. Motorista e entregador têm regras próprias de IR, INSS e limite do nano.</li>
@@ -441,6 +469,62 @@ function dash(){
  $('brk').innerHTML=o.parts.map(([l,v])=>{const s=sum(v);return `<div><div class="ln"><span>${l}</span><b>${brl(s)}</b></div>${s>0?`<div class="tr"><i style="width:${(s/mx*100).toFixed(1)}%"></i></div>`:''}</div>`}).join('')||'<div>Sem tributos no período.</div>';
  $('cmp').innerHTML=last_ok.map(x=>`<tr class="${x===best?'best':''}"><td>${x.n}</td><td>${brl(x.t)}</td><td>${tR>0?pct(x.t/tR):'—'}</td><td>${brl(tR-desp-x.t)}</td></tr>`).join('');
 }
+
+// ===== ISS fixo por município (SP) =====
+const MUN=["Adamantina","Adolfo","Aguaí","Águas da Prata","Águas de Lindóia","Águas de Santa Bárbara","Águas de São Pedro","Agudos","Alambari","Alfredo Marcondes","Altair","Altinópolis","Alto Alegre","Alumínio","Álvares Florence","Álvares Machado","Álvaro de Carvalho","Alvinlândia","Americana","Américo Brasiliense","Américo de Campos","Amparo","Analândia","Andradina","Angatuba","Anhembi","Anhumas","Aparecida","Aparecida d'Oeste","Apiaí","Araçariguama","Araçatuba","Araçoiaba da Serra","Aramina","Arandu","Arapeí","Araraquara","Araras","Arco-Íris","Arealva","Areias","Areiópolis","Ariranha","Artur Nogueira","Arujá","Aspásia","Assis","Atibaia","Auriflama","Avaí","Avanhandava","Avaré","Bady Bassitt","Balbinos","Bálsamo","Bananal","Barão de Antonina","Barbosa","Bariri","Barra Bonita","Barra do Chapéu","Barra do Turvo","Barretos","Barrinha","Barueri","Bastos","Batatais","Bauru","Bebedouro","Bento de Abreu","Bernardino de Campos","Bertioga","Bilac","Birigui","Biritiba-Mirim","Boa Esperança do Sul","Bocaina","Bofete","Boituva","Bom Jesus dos Perdões","Bom Sucesso de Itararé","Borá","Boracéia","Borborema","Borebi","Botucatu","Bragança Paulista","Braúna","Brejo Alegre","Brodowski","Brotas","Buri","Buritama","Buritizal","Cabrália Paulista","Cabreúva","Caçapava","Cachoeira Paulista","Caconde","Cafelândia","Caiabu","Caieiras","Caiuá","Cajamar","Cajati","Cajobi","Cajuru","Campina do Monte Alegre","Campinas","Campo Limpo Paulista","Campos do Jordão","Campos Novos Paulista","Cananéia","Canas","Cândido Mota","Cândido Rodrigues","Canitar","Capão Bonito","Capela do Alto","Capivari","Caraguatatuba","Carapicuíba","Cardoso","Casa Branca","Cássia dos Coqueiros","Castilho","Catanduva","Catiguá","Cedral","Cerqueira César","Cerquilho","Cesário Lange","Charqueada","Chavantes","Clementina","Colina","Colômbia","Conchal","Conchas","Cordeirópolis","Coroados","Coronel Macedo","Corumbataí","Cosmópolis","Cosmorama","Cotia","Cravinhos","Cristais Paulista","Cruzália","Cruzeiro","Cubatão","Cunha","Descalvado","Diadema","Dirce Reis","Divinolândia","Dobrada","Dois Córregos","Dolcinópolis","Dourado","Dracena","Duartina","Dumont","Echaporã","Eldorado","Elias Fausto","Elisiário","Embaúba","Embu das Artes","Embu-Guaçu","Emilianópolis","Engenheiro Coelho","Espírito Santo do Pinhal","Espírito Santo do Turvo","Estiva Gerbi","Estrela d'Oeste","Estrela do Norte","Euclides da Cunha Paulista","Fartura","Fernando Prestes","Fernandópolis","Fernão","Ferraz de Vasconcelos","Flora Rica","Floreal","Flórida Paulista","Florínia","Franca","Francisco Morato","Franco da Rocha","Gabriel Monteiro","Gália","Garça","Gastão Vidigal","Gavião Peixoto","General Salgado","Getulina","Glicério","Guaiçara","Guaimbê","Guaíra","Guapiaçu","Guapiara","Guará","Guaraçaí","Guaraci","Guarani d'Oeste","Guarantã","Guararapes","Guararema","Guaratinguetá","Guareí","Guariba","Guarujá","Guarulhos","Guatapará","Guzolândia","Herculândia","Holambra","Hortolândia","Iacanga","Iacri","Iaras","Ibaté","Ibirá","Ibirarema","Ibitinga","Ibiúna","Icém","Iepê","Igaraçu do Tietê","Igarapava","Igaratá","Iguape","Ilha Comprida","Ilha Solteira","Ilhabela","Indaiatuba","Indiana","Indiaporã","Inúbia Paulista","Ipaussu","Iperó","Ipeúna","Ipiguá","Iporanga","Ipuã","Iracemápolis","Irapuã","Irapuru","Itaberá","Itaí","Itajobi","Itaju","Itanhaém","Itaóca","Itapecerica da Serra","Itapetininga","Itapeva","Itapevi","Itapira","Itapirapuã Paulista","Itápolis","Itaporanga","Itapuí","Itapura","Itaquaquecetuba","Itararé","Itariri","Itatiba","Itatinga","Itirapina","Itirapuã","Itobi","Itu","Itupeva","Ituverava","Jaborandi","Jaboticabal","Jacareí","Jaci","Jacupiranga","Jaguariúna","Jales","Jambeiro","Jandira","Jardinópolis","Jarinu","Jaú","Jeriquara","Joanópolis","João Ramalho","José Bonifácio","Júlio Mesquita","Jumirim","Jundiaí","Junqueirópolis","Juquiá","Juquitiba","Lagoinha","Laranjal Paulista","Lavínia","Lavrinhas","Leme","Lençóis Paulista","Limeira","Lindóia","Lins","Lorena","Lourdes","Louveira","Lucélia","Lucianópolis","Luís Antônio","Luiziânia","Lupércio","Lutécia","Macatuba","Macaubal","Macedônia","Magda","Mairinque","Mairiporã","Manduri","Marabá Paulista","Maracaí","Marapoama","Mariápolis","Marília","Marinópolis","Martinópolis","Matão","Mauá","Mendonça","Meridiano","Mesópolis","Miguelópolis","Mineiros do Tietê","Mira Estrela","Miracatu","Mirandópolis","Mirante do Paranapanema","Mirassol","Mirassolândia","Mococa","Mogi das Cruzes","Mogi Guaçu","Mogi Mirim","Mombuca","Monções","Mongaguá","Monte Alegre do Sul","Monte Alto","Monte Aprazível","Monte Azul Paulista","Monte Castelo","Monte Mor","Monteiro Lobato","Morro Agudo","Morungaba","Motuca","Murutinga do Sul","Nantes","Narandiba","Natividade da Serra","Nazaré Paulista","Neves Paulista","Nhandeara","Nipoã","Nova Aliança","Nova Campina","Nova Canaã Paulista","Nova Castilho","Nova Europa","Nova Granada","Nova Guataporanga","Nova Independência","Nova Luzitânia","Nova Odessa","Novais","Novo Horizonte","Nuporanga","Ocauçu","Óleo","Olímpia","Onda Verde","Oriente","Orindiúva","Orlândia","Osasco","Oscar Bressane","Osvaldo Cruz","Ourinhos","Ouro Verde","Ouroeste","Pacaembu","Palestina","Palmares Paulista","Palmeira d'Oeste","Palmital","Panorama","Paraguaçu Paulista","Paraibuna","Paraíso","Paranapanema","Paranapuã","Parapuã","Pardinho","Pariquera-Açu","Parisi","Patrocínio Paulista","Paulicéia","Paulínia","Paulistânia","Paulo de Faria","Pederneiras","Pedra Bela","Pedranópolis","Pedregulho","Pedreira","Pedrinhas Paulista","Pedro de Toledo","Penápolis","Pereira Barreto","Pereiras","Peruíbe","Piacatu","Piedade","Pilar do Sul","Pindamonhangaba","Pindorama","Pinhalzinho","Piquerobi","Piquete","Piracaia","Piracicaba","Piraju","Pirajuí","Pirangi","Pirapora do Bom Jesus","Pirapozinho","Pirassununga","Piratininga","Pitangueiras","Planalto","Platina","Poá","Poloni","Pompéia","Pongaí","Pontal","Pontalinda","Pontes Gestal","Populina","Porangaba","Porto Feliz","Porto Ferreira","Potim","Potirendaba","Pracinha","Pradópolis","Praia Grande","Pratânia","Presidente Alves","Presidente Bernardes","Presidente Epitácio","Presidente Prudente","Presidente Venceslau","Promissão","Quadra","Quatá","Queiroz","Queluz","Quintana","Rafard","Rancharia","Redenção da Serra","Regente Feijó","Reginópolis","Registro","Restinga","Ribeira","Ribeirão Bonito","Ribeirão Branco","Ribeirão Corrente","Ribeirão do Sul","Ribeirão dos Índios","Ribeirão Grande","Ribeirão Pires","Ribeirão Preto","Rifaina","Rincão","Rinópolis","Rio Claro","Rio das Pedras","Rio Grande da Serra","Riolândia","Riversul","Rosana","Roseira","Rubiácea","Rubinéia","Sabino","Sagres","Sales","Sales Oliveira","Salesópolis","Salmourão","Saltinho","Salto","Salto de Pirapora","Salto Grande","Sandovalina","Santa Adélia","Santa Albertina","Santa Bárbara d'Oeste","Santa Branca","Santa Clara d'Oeste","Santa Cruz da Conceição","Santa Cruz da Esperança","Santa Cruz das Palmeiras","Santa Cruz do Rio Pardo","Santa Ernestina","Santa Fé do Sul","Santa Gertrudes","Santa Isabel","Santa Lúcia","Santa Maria da Serra","Santa Mercedes","Santa Rita d'Oeste","Santa Rita do Passa Quatro","Santa Rosa de Viterbo","Santa Salete","Santana da Ponte Pensa","Santana de Parnaíba","Santo Anastácio","Santo André","Santo Antônio da Alegria","Santo Antônio de Posse","Santo Antônio do Aracanguá","Santo Antônio do Jardim","Santo Antônio do Pinhal","Santo Expedito","Santópolis do Aguapeí","Santos","São Bento do Sapucaí","São Bernardo do Campo","São Caetano do Sul","São Carlos","São Francisco","São João da Boa Vista","São João das Duas Pontes","São João de Iracema","São João do Pau d'Alho","São Joaquim da Barra","São José da Bela Vista","São José do Barreiro","São José do Rio Pardo","São José do Rio Preto","São José dos Campos","São Lourenço da Serra","São Luiz do Paraitinga","São Manuel","São Miguel Arcanjo","São Paulo","São Pedro","São Pedro do Turvo","São Roque","São Sebastião","São Sebastião da Grama","São Simão","São Vicente","Sarapuí","Sarutaiá","Sebastianópolis do Sul","Serra Azul","Serra Negra","Serrana","Sertãozinho","Sete Barras","Severínia","Silveiras","Socorro","Sorocaba","Sud Mennucci","Sumaré","Suzanápolis","Suzano","Tabapuã","Tabatinga","Taboão da Serra","Taciba","Taguaí","Taiaçu","Taiúva","Tambaú","Tanabi","Tapiraí","Tapiratiba","Taquaral","Taquaritinga","Taquarituba","Taquarivaí","Tarabai","Tarumã","Tatuí","Taubaté","Tejupá","Teodoro Sampaio","Terra Roxa","Tietê","Timburi","Torre de Pedra","Torrinha","Trabiju","Tremembé","Três Fronteiras","Tuiuti","Tupã","Tupi Paulista","Turiúba","Turmalina","Ubarana","Ubatuba","Ubirajara","Uchoa","União Paulista","Urânia","Uru","Urupês","Valentim Gentil","Valinhos","Valparaíso","Vargem","Vargem Grande do Sul","Vargem Grande Paulista","Várzea Paulista","Vera Cruz","Vinhedo","Viradouro","Vista Alegre do Alto","Vitória Brasil","Votorantim","Votuporanga","Zacarias"];
+const SUP=new Set(['medico','dentista','psicologo','fisioterapeuta','nutricionista','enfermeiro','advogado','contador','engenheiro','veterinario','personal','administrador']);
+const SEM_ISS=new Set(['confeiteiro','costureira','vendedor','comercio','industria','aluguel']);
+const TRANSP=new Set(['motorista','entregador']);
+const UFIC=5.0996,UFG=4.5106;
+const PIRA={medico:1573.63,dentista:1573.63,psicologo:1573.63,fisioterapeuta:1573.63,nutricionista:1573.63,enfermeiro:1573.63,advogado:1573.63,contador:1573.63,engenheiro:1573.63,veterinario:1573.63,administrador:1779.57,programador:1573.63,designer:1423.65,fotografo:765.20,professor:854.10,manicure:640.60,cabeleireiro:640.60,esteticista:640.60,maquiador:640.60,pintor:382.34,eletricista:382.34,encanador:382.34,jardineiro:640.60,diarista:640.60};
+const m2=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const ISSDB={
+ 'São Paulo':{fonte:'Lei municipal 14.864/2008',f:()=>[{l:'Isento: autônomo pessoa física inscrito no CCM',v:0}]},
+ 'Campinas':{fonte:'Prefeitura de Campinas (inscrição do autônomo), UFIC 2026 = R$ 5,0996',f:k=>SUP.has(k)?[
+   {l:'Mais de 5 anos de registro no conselho: 50 UFIC/mês',v:50*UFIC},
+   {l:'De 3 a 5 anos de registro: 25 UFIC/mês',v:25*UFIC},
+   {l:'Até 3 anos de registro: isento',v:0}]:[
+   {l:'Mais de 3 anos de inscrição municipal: 20 UFIC/mês',v:20*UFIC},
+   {l:'Até 3 anos de inscrição: isento',v:0}]},
+ 'Piracicaba':{fonte:'Instrução Normativa SF 07/2026 (valores anuais de 2026), enquadramento aproximado pela lista de serviços',f:k=>PIRA[k]!=null?[{l:'Valor anual de 2026: '+m2(PIRA[k]),v:PIRA[k]/12}]:null},
+ 'Guarulhos':{fonte:'Lei municipal 5.986/2003 (valores em UFG) e UFG de 2025 = R$ 4,5106',f:k=>!SUP.has(k)?null:
+   (k==='enfermeiro'||k==='fisioterapeuta')?[{l:'Nível superior, subitens 4.06/4.08: 143 UFG/ano',v:143*UFG/12}]:[{l:'Nível superior, demais atividades: 285 UFG/ano',v:285*UFG/12}]},
+ 'Santo André':{fonte:'Lei aprovada pela Câmara em dez/2026, com isenção a partir de 1º/1/2027',f:k=>SUP.has(k)?null:[{l:'Isento a partir de 2027: ocupação sem exigência de curso técnico nem conselho',v:0}]}
+};
+const COM=Object.keys(ISSDB);
+const opt=n=>`<option value="${n}">${n}</option>`;
+$('mun').innerHTML='<option value="">Não sei / vou digitar o valor</option>'+
+ `<optgroup label="Com valores na calculadora">${COM.map(opt).join('')}</optgroup>`+
+ `<optgroup label="Todos os municípios de SP (A–Z)">${MUN.map(opt).join('')}</optgroup>`;
+let issAuto=false;
+function setIss(v){$('iss').value=Math.round(v*100)/100;issAuto=true}
+function updIss(keepTier){
+ const m=$('mun').value,k=$('atv').value,d=$('issdica'),fb=$('issfBox'),fs=$('issf');
+ const say=h=>{d.hidden=!h;d.innerHTML=h||''};
+ fb.hidden=true;
+ if(!m){say('');return}
+ if(SEM_ISS.has(k)){if(issAuto||!num('iss'))setIss(0);say('Comércio, produção própria ou aluguel: não há ISS de autônomo para esta atividade.');return}
+ const db=ISSDB[m],opts=db&&!TRANSP.has(k)?db.f(k):(m==='São Paulo'?ISSDB[m].f(k):null);
+ const busca='https://www.google.com/search?q='+encodeURIComponent('ISS fixo profissional autônomo '+m+' SP valor');
+ if(!opts){
+  if(issAuto){$('iss').value=0;issAuto=false}
+  say(db?`Em ${m}, a calculadora ainda não tem o valor para esta profissão. Consulte a prefeitura e digite o valor anual dividido por 12. <a href="${busca}" target="_blank" rel="noopener">Pesquisar</a>`
+        :`Ainda não temos o ISS fixo de ${m}. Consulte o código tributário ou a Secretaria de Finanças, divida o valor anual por 12 e digite ao lado. <a href="${busca}" target="_blank" rel="noopener">Pesquisar</a>`);
+  return}
+ const prev=keepTier?fs.value:'';
+ fs.innerHTML=opts.map((o,i)=>`<option value="${i}">${o.l}</option>`).join('');
+ if(prev!==''&&+prev<opts.length)fs.value=prev;
+ fb.hidden=opts.length<2;
+ const o=opts[+fs.value||0];setIss(o.v);
+ say(`${m}: ${o.v?m2(o.v)+' por mês':'isento'}. Fonte: ${db.fonte}. Confira o enquadramento na prefeitura.`);
+}
+$('mun').addEventListener('change',()=>updIss(false));
+$('atv').addEventListener('change',()=>updIss(false));
+$('issf').addEventListener('change',()=>updIss(true));
+$('iss').addEventListener('input',()=>{issAuto=false});
+// ===== Perfil de clientes → repasse =====
+$('cli').addEventListener('change',()=>{const v=$('cli').value;if(v!=='x')$('rep').value=v});
+$('rep').addEventListener('input',()=>{const v=String(num('rep'));$('cli').value=[...$('cli').options].some(o=>o.value===v)?v:'x'});
 $('dreg').addEventListener('change',dash);
 document.addEventListener('input',e=>{if(e.target.id!=='dreg')calc()});
 document.addEventListener('change',e=>{if(e.target.id!=='dreg')calc()});
